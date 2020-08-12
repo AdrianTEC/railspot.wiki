@@ -56,6 +56,6 @@ class Nodo
   }
 ```
 
-Luego se crea una clase Lista, que contiene un nodo que contiene dónde inicia la lista (llamado head) y un número que contiene el tamaño que tiene la lista basado en el número de nodos que almacena.
+Luego se crea una clase Lista, que contiene un nodo que indica dónde inicia la lista (llamado head) y un número que indica el tamaño que tiene la lista basado en la cantidad de nodos que almacena.
 
 El método add() le añade un nodo al final de la lista haciendo que la referencia del último nodo apunte al nodo nuevo, y el método delete() busca el valor a borrar y hace que la referencia del nodo previo salte al siguiente, haciendo que nadie le haga referencia a este.
