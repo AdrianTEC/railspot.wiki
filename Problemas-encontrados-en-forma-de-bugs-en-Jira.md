@@ -1,1 +1,1 @@
-1
+Cuando se implemento una API de google maps en el codigo se intento utilizar el sistema de direcciones de google para mostrar las rutas entre las estaciones, el problema que esto conllevo es que para las API-KEY gratuitas existe un limite de direcciones, este limite es de 5, por lo tanto se tuvo que cambiar el sistema para mostrar rutas que teniamos a uno nuevo, usando lineas dibujadas en el mapa.
