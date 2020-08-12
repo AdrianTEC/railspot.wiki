@@ -19,8 +19,7 @@ Permite almacenar datos de un mismo tipo en un órden especiífico, lo que permi
 
 Se crea una clase nodo que tiene un dato de cualquier tipo y una referencia al siguente nodo (llamado next). Su constructor define el dato que almacena el nodo y también tiene un método compare, que sirve para comparar strings dentro de los nodos.
 
-`
-
+```
 class Nodo
   {
     data: any;
@@ -34,5 +33,4 @@ class Nodo
         this.data.compareTo(value);
       }
   }
-
-`
+```
