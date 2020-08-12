@@ -65,10 +65,37 @@ Este array está asociado a un componente HTML que genera los distintos markers 
 </agm-map>
 
 `
-
+A su vez, cuando las distintas estaciones son agregadas a nuevos nodos del grafo-
+Para "recordar" el estado del grafo, este se guarda en una clase que aplica el patrón de diseño Singleton, la cual consiste en una clase de atributos estáticos de constructor privado, la cual es instanciada una única vez, por lo cual sus valores pueden ser consultados desde cualquier punto del programa.
 
 
 ***
-# Visualización de mapa, compra de usario y registro
+ Compra de usario y registro
 
  ***
+El usuario debe de ser capaz de realizar compras y estas de ser registradas en forma de un archivo JSON, para realizar las compras, sencillamente se le pide a usuario que seleccione un punto de entrada y otro de salida, además de la cantidad de tiquetes. Como se necesita ofrecer un descuento del 2% por cada tiquete comprado, el porcentaje total se calcula de la siguiente manera:
+
+
+`
+  public precio(){
+
+    var  x = (<HTMLInputElement>document.getElementById("tiquetes")).value; //SE OBTIENE EL VALOR EN EL ENTRY
+    let cantidad = Number (x);
+    let precio: number = 100;    //VALOR ESTÁTICO PARA PRUEBAS, EL PRECIO ES (KILOMETROS* 25)
+    let costo = cantidad*precio;
+    let descuento=0;
+
+    if (cantidad == 1)  //EL DESCUENTO SOLO SE CUENTA PARA MÁS DE UN TIQUETE
+     descuento = 0;
+    else if (cantidad <= 45)        //SI LA CANTIDAD ES MENOR A 45 EL DESCUENTO ES 90%
+     descuento = (costo*(cantidad*0.02));
+    else                            // SI ES MAYOR , SOLO APLICAR EL DESCUENTO MÁXIMO
+       descuento =  costo*0.90;
+
+    costo-=descuento;  //SE RESTA EL VALOR CORRESPONDIENTE
+    document.getElementById("prueba").innerHTML = costo.toString();
+
+  }
+
+
+`
