@@ -1,11 +1,34 @@
-
-***
 # Algoritmo Dijkstra
-***
 
-***
+El algoritmo de Dijkstra es una función utilizada en grafos acíclicos dirigidos que busca la ruta que tenga el menor peso de un nodo a cualquier nodo del grafo.
+
+La función pide un nodo de partida y un nodo meta para calcular la ruta que tengan con menor peso. Al ejecutar este algoritmo, se recorre una lista de vértices que contiene el grafo y se le asigna un 0 al vértice que sea igual vértice partida y un max_value si no lo es. Al recorrer los nodos guarda el peso en una casilla correspondiente en otra lista.
+
+Mientras esta lista nodes sea diferente de 0, guarda las rutas del nodo de menor a mayor de acuerdo al peso y los guarda en otra lista. Luego, compara los pesos de las rutas que ha guardado tomando en cuenta el que sea menor de todos siendo este el que retorna.
+
+El algoritmo busca los nodos que están el la ruta más ligera de la siguiente manera:
+
+´´´
+        let nextVertex: string = finish;
+        let arrayWithVertex: string[] = [];
+        while (nextVertex !== start) {
+
+            let minWeigth: number = Number.MAX_VALUE;
+            let minVertex: string = "";
+            for (let i of this.vertices[nextVertex].nodes) {
+                if (i.weight + this.vertices[i.nameOfVertex].weight < minWeigth) {
+                    minWeigth = this.vertices[i.nameOfVertex].weight;
+                    minVertex = i.nameOfVertex;
+                }
+            }
+            arrayWithVertex.push(minVertex);
+            nextVertex = minVertex;
+        }
+        return arrayWithVertex;
+´´´
+
 # Algoritmo de importación de estaciones y rutas
-***
+
 Para importar las estaciones y rutas en la visualización del mapa se sigue el siguiente algoritmo,
 primeramente se necesita tener la información guardada de las estaciones en un archivo JSON , a continuación un ejemplo esquemático del guardado de una estación :
 `
