@@ -8,7 +8,7 @@ Mientras esta lista nodes sea diferente de 0, guarda las rutas del nodo de menor
 
 El algoritmo busca los nodos que están el la ruta más ligera de la siguiente manera:
 
-´´´
+```
 
         let nextVertex: string = finish;
         let arrayWithVertex: string[] = [];
@@ -27,7 +27,7 @@ El algoritmo busca los nodos que están el la ruta más ligera de la siguiente m
         }
         return arrayWithVertex;
 
-´´´
+```
 
 # Algoritmo de importación de estaciones y rutas
 
